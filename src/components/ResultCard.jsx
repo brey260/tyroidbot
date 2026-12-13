@@ -58,9 +58,9 @@ export default function ResultCard({ summary }) {
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-[11px] text-slate-600 mb-3">
-              <div><p className="text-slate-8000">Sexo</p><p className="font-medium">{answers.sexo}</p></div>
-              <div><p className="text-slate-8000">Edad</p><p className="font-medium">{answers.edad}</p></div>
-              <div><p className="text-slate-8000">Puntaje síntomas</p><p className="font-medium">{wayne}</p></div>
+              <div><p className="text-slate-500">Sexo</p><p className="font-medium">{answers.sexo}</p></div>
+              <div><p className="text-slate-500">Edad</p><p className="font-medium">{answers.edad}</p></div>
+              <div><p className="text-slate-500">Puntaje síntomas</p><p className="font-medium">{wayne}</p></div>
             </div>
 
             <p className="text-[11px] text-slate-600 mb-3">{sintomasTexto}</p>
@@ -72,7 +72,7 @@ export default function ResultCard({ summary }) {
                   {labs.valores.map((v) => (
                     <li key={v.id}>
                       {v.label}: <span className={`font-semibold ${COLOR_ESTADO[v.estado]}`}>{v.valor} ({v.estado})</span>{" "}
-                      <span className="text-slate-8000">ref. aprox. {v.min}–{v.max} {v.unidad}</span>
+                      <span className="text-slate-500">ref. aprox. {v.min}–{v.max} {v.unidad}</span>
                     </li>
                   ))}
                 </ul>
@@ -80,7 +80,7 @@ export default function ResultCard({ summary }) {
               </div>
             )}
 
-            <p className="text-[10px] text-slate-8000 mt-2">
+            <p className="text-[10px] text-slate-500 mt-2">
               Rangos aproximados: usa los de tu laboratorio. Este resultado no reemplaza una consulta médica.
             </p>
           </motion.div>

@@ -15,9 +15,9 @@ const leerCola = () => {
 async function enviar(fila) {
   const r = await fetch(`${URL}/rest/v1/registros`, {
     method: "POST",
+    // Solo apikey: sirve tanto con la llave anon (eyJ…) como con la nueva publishable (sb_publishable_…)
     headers: {
       apikey: KEY,
-      Authorization: `Bearer ${KEY}`,
       "Content-Type": "application/json",
       Prefer: "return=minimal",
     },

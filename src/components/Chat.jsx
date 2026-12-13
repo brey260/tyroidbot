@@ -265,7 +265,7 @@ export default function Chat() {
                   disabled={isTyping}
                   aria-invalid={!!inputError}
                   aria-label="Tu respuesta"
-                  className="flex-1 rounded-2xl bg-white border border-menta-200 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-8000 focus:outline-none focus:ring-2 focus:ring-menta-500/50 focus:border-menta-500"
+                  className="flex-1 rounded-2xl bg-white border border-menta-200 px-3 py-2 text-sm text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-menta-500/50 focus:border-menta-500"
                   placeholder="Escribe el número aquí..."
                 />
                 <button
@@ -280,7 +280,7 @@ export default function Chat() {
               {inputError && <p className="text-xs text-rose-700" role="alert">{inputError}</p>}
             </form>
           ) : (
-            <p className="text-[11px] sm:text-xs text-slate-8000 text-center">Selecciona una de las opciones para continuar.</p>
+            <p className="text-[11px] sm:text-xs text-slate-500 text-center">Selecciona una de las opciones para continuar.</p>
           )}
         </div>
       </div>
