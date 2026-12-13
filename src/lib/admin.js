@@ -62,7 +62,8 @@ const MULTIPLES = ["sintomas", "medicamentos", "alarmas"];
 
 export function filaParaExcel(f) {
   const fila = {
-    codigo: f.id,
+    paciente: f.codigo ?? "",
+    sesion: f.id,
     fecha: new Date(f.created_at), // fecha real de Excel (ordenable/filtrable)
     consentimiento: f.consentimiento,
     sexo: f.sexo, edad: f.edad, embarazo: f.embarazo, antecedentes: f.antecedentes, diagnostico: f.diagnostico,

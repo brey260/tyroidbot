@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell, LabelList } from "recharts";
 import {
   Activity, AlertTriangle, ArrowLeft, CalendarDays, CheckCircle2, ClipboardList, FileSpreadsheet,
-  FlaskConical, LayoutDashboard, LogOut, RefreshCw, SlidersHorizontal, Table2, Users, X,
+  FlaskConical, LayoutDashboard, LogOut, RefreshCw, Search, SlidersHorizontal, Table2, Users, X,
 } from "lucide-react";
 import { flow } from "../data/flow";
 import { nombreRiesgo } from "../data/evaluacion";
@@ -147,6 +147,7 @@ export default function Admin() {
   const [cargando, setCargando] = useState(false);
   const [actualizado, setActualizado] = useState(null);
   const [verFiltros, setVerFiltros] = useState(false);
+  const [buscar, setBuscar] = useState("");
   const [f, setF] = useState(SIN_FILTROS);
 
   const salir = () => {
@@ -239,6 +240,12 @@ export default function Admin() {
       { indicador: "Edad promedio", valor: datos.edadProm },
       { indicador: "Filtros", valor: JSON.stringify(f) },
     ]);
+
+  // Búsqueda por código: "PACIENTE 0012", "0012" o "12" encuentran al mismo paciente
+  const q = buscar.trim().toLowerCase();
+  const lista = !datos || !q ? datos?.completos ?? [] : datos.completos.filter((r) =>
+    /^\d+$/.test(q) ? r.numero === Number(q) : (r.codigo ?? "").toLowerCase().includes(q)
+  );
 
   const puede = (codigo) => menus.some((m) => m.menu === codigo);
   const paginas = menus.filter((m) => m.tipo === "pagina");
@@ -413,18 +420,29 @@ export default function Admin() {
               </Panel>
             </>
           ) : pagina === "registros" ? (
-            <Panel titulo={`Registros · ${datos.completos.length}`}>
-              {datos.completos.length === 0 && <p className="text-sm text-slate-500">No hay registros con estos filtros.</p>}
+            <Panel titulo={`Registros · ${lista.length}`}>
+              <label className="relative block mb-4 sm:max-w-xs">
+                <span className="sr-only">Buscar paciente</span>
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <input
+                  type="search"
+                  value={buscar}
+                  onChange={(e) => setBuscar(e.target.value)}
+                  placeholder="Buscar código, p. ej. 12"
+                  className="w-full rounded-xl bg-white border border-menta-200 pl-9 pr-3 h-10 text-base sm:text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-menta-500/40"
+                />
+              </label>
+              {lista.length === 0 && <p className="text-sm text-slate-500">No hay registros con estos filtros.</p>}
 
               {/* Tarjetas (celular) */}
               <ul className="md:hidden space-y-3">
-                {datos.completos.slice(0, 300).map((r) => (
+                {lista.slice(0, 300).map((r) => (
                   <li key={r.id} className="rounded-xl border border-menta-100 p-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-slate-500">{fechaCorta(r.created_at)}</span>
+                      <span className="text-sm font-semibold text-menta-800 tabular-nums">{r.codigo ?? "Sin código"}</span>
                       <Pildora riesgo={r.riesgo} />
                     </div>
-                    <p className="mt-1.5 text-sm font-medium text-slate-800"><span className="capitalize">{r.sexo}</span> · {r.edad} años</p>
+                    <p className="mt-1 text-sm text-slate-800"><span className="capitalize">{r.sexo}</span> · {r.edad} años <span className="text-xs text-slate-500">· {fechaCorta(r.created_at)}</span></p>
                     <dl className="mt-2 grid grid-cols-4 gap-2 text-xs">
                       {[["Puntaje", r.puntaje_wayne], ["TSH", r.tsh ?? "–"], ["fT4", r.ft4 ?? "–"], ["Síntomas", (r.sintomas ?? []).length]].map(([k, v]) => (
                         <div key={k}><dt className="text-slate-500">{k}</dt><dd className="font-medium text-slate-700 tabular-nums">{v}</dd></div>
@@ -441,12 +459,13 @@ export default function Admin() {
               <div className="hidden md:block overflow-auto max-h-[65vh] -mx-5 px-5">
                 <table className="w-full text-sm">
                   <thead className="text-xs text-slate-500 text-left sticky top-0 bg-white">
-                    <tr>{["Fecha", "Sexo", "Edad", "Puntaje", "Sospecha", "TSH", "fT4", "Síntomas", "Alarmas"].map((h) => <th key={h} className="py-2.5 pr-4 font-medium border-b border-menta-100">{h}</th>)}</tr>
+                    <tr>{["Paciente", "Fecha", "Sexo", "Edad", "Puntaje", "Sospecha", "TSH", "fT4", "Síntomas", "Alarmas"].map((h) => <th key={h} className="py-2.5 pr-4 font-medium border-b border-menta-100">{h}</th>)}</tr>
                   </thead>
                   <tbody>
-                    {datos.completos.slice(0, 300).map((r) => (
+                    {lista.slice(0, 300).map((r) => (
                       <tr key={r.id} className="border-b border-menta-50 hover:bg-menta-50/60">
-                        <td className="py-2.5 pr-4 whitespace-nowrap text-slate-600">{fechaCorta(r.created_at)}</td>
+                        <td className="py-2.5 pr-4 whitespace-nowrap font-semibold text-menta-800 tabular-nums">{r.codigo ?? "–"}</td>
+                        <td className="pr-4 whitespace-nowrap text-slate-600">{fechaCorta(r.created_at)}</td>
                         <td className="pr-4 capitalize">{r.sexo}</td>
                         <td className="pr-4 tabular-nums">{r.edad}</td>
                         <td className="pr-4 tabular-nums">{r.puntaje_wayne}</td>
@@ -460,8 +479,8 @@ export default function Admin() {
                   </tbody>
                 </table>
               </div>
-              {datos.completos.length > 300 && (
-                <p className="text-xs text-slate-500 mt-3">Mostrando 300 de {datos.completos.length}. El Excel incluye todos.</p>
+              {lista.length > 300 && (
+                <p className="text-xs text-slate-500 mt-3">Mostrando 300 de {lista.length}. El Excel incluye todos.</p>
               )}
             </Panel>
           ) : (
