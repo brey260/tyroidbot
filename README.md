@@ -1,16 +1,30 @@
-# React + Vite
+# Tyroidbot — orientación temprana de hipertiroidismo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Chatbot (React + Vite) que estima la sospecha de hipertiroidismo con un puntaje clínico
+adaptado del índice de Wayne, interpreta TSH/T4/T3 por patrones, detecta señales de alarma
+y guarda cada sesión de forma anónima para análisis.
 
-Currently, two official plugins are available:
+## Correr
+```
+npm install
+npm run dev
+node scripts/check-evaluacion.mjs   # prueba la lógica clínica
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Registro de pacientes (Supabase, gratis)
+1. Crea un proyecto en supabase.com.
+2. SQL Editor → pega y ejecuta `supabase.sql`.
+3. Copia `.env.example` como `.env.local` y llena URL y anon key (Project Settings → API).
+4. Los datos: Table Editor → `registros` → Export to CSV, o con SQL (hay consultas de ejemplo en `supabase.sql`).
 
-## React Compiler
+Sin configurar, los registros quedan en el navegador (localStorage) y se envían al configurarlo.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+## Panel de administración (`/#admin`)
+Dashboard con indicadores, gráficos, tabla, filtros y exportación a Excel (.xlsx, con columnas 0/1 por síntoma).
+Para activarlo, sigue la sección "Panel de administración" al final de `supabase.sql`
+(crear tu usuario, desactivar registros nuevos y autorizar tu correo).
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Archivos clave
+- `src/data/flow.js` — preguntas del chat.
+- `src/data/evaluacion.js` — puntajes, rangos de laboratorio y recomendaciones.
+- `src/lib/registro.js` — envío a la base de datos.

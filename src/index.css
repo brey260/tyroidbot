@@ -1,5 +1,17 @@
 @import "tailwindcss";
 
+/* Paleta clínica: blanco + verde menta. Cambia estos valores para ajustar el tono en toda la app. */
+@theme {
+  --color-menta-50: #f2fbf7;  /* fondo */
+  --color-menta-100: #dff5ec; /* bordes suaves, fondos de selección */
+  --color-menta-200: #bfe9d8; /* bordes */
+  --color-menta-300: #94d9be;
+  --color-menta-500: #3dbf91; /* acentos decorativos */
+  --color-menta-600: #1f9e74; /* barras de gráficos */
+  --color-menta-700: #137a5a; /* botones (texto blanco 5.4:1) */
+  --color-menta-800: #0f6149; /* hover */
+}
+
 html,
 body,
 #root {
@@ -7,7 +19,7 @@ body,
 }
 
 body {
-  @apply bg-slate-950 text-slate-50 antialiased;
+  @apply bg-menta-50 text-slate-800 antialiased;
 }
 
 /* Scrollbar ligera */
@@ -15,9 +27,9 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: var(--color-menta-50);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: var(--color-menta-200);
   border-radius: 9999px;
 }

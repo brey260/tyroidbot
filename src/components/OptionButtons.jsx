@@ -26,9 +26,9 @@ export default function OptionButtons({
             ${
               multiSelect
                 ? isSelected
-                  ? 'bg-sky-500 text-white border-sky-500'
-                  : 'bg-slate-900/60 text-slate-200 border-slate-600 hover:border-sky-400 hover:text-sky-200'
-                : 'bg-slate-900/60 text-slate-200 border-slate-700 hover:border-sky-400 hover:text-sky-200'
+                  ? 'bg-menta-700 text-white border-menta-700'
+                  : 'bg-white text-slate-700 border-menta-200 hover:border-menta-500 hover:text-menta-800'
+                : 'bg-white text-slate-700 border-menta-200 hover:border-menta-500 hover:text-menta-800'
             }`}
           >
             {opt.label}
