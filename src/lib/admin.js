@@ -10,7 +10,12 @@ export const configurado = Boolean(URL && KEY);
 export const tokenGuardado = () => sessionStorage.getItem(TOKEN);
 export const cerrarSesion = () => sessionStorage.removeItem(TOKEN);
 
-export async function login(email, password) {
+// Supabase solo acepta correo: un usuario sin "@" (p. ej. "Admin") se convierte en admin@tyroidbot.app
+const DOMINIO_USUARIOS = "tyroidbot.app";
+
+export async function login(usuario, password) {
+  const u = usuario.trim().toLowerCase();
+  const email = u.includes("@") ? u : `${u}@${DOMINIO_USUARIOS}`;
   const r = await fetch(`${URL}/auth/v1/token?grant_type=password`, {
     method: "POST",
     headers: { apikey: KEY, "Content-Type": "application/json" },

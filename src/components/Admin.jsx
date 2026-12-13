@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGrid, Cell, LabelList } from "recharts";
-import { FileSpreadsheet, LogOut, RefreshCw } from "lucide-react";
+import { ArrowLeft, FileSpreadsheet, LogOut, RefreshCw } from "lucide-react";
 import { flow } from "../data/flow";
 import { nombreRiesgo } from "../data/evaluacion";
 import { cargarRegistros, cerrarSesion, configurado, exportarExcel, login, misMenus, SesionVencida, tokenGuardado } from "../lib/admin";
@@ -17,6 +17,12 @@ const etiqueta = (campo, v) => flow[campo].options.find((o) => o.value === v)?.l
 const fechaLocal = (iso) => new Date(iso).toLocaleDateString("sv"); // YYYY-MM-DD en hora local
 const pct = (n, d) => (d ? `${Math.round((n / d) * 100)}%` : "–");
 
+const VolverAlChat = () => (
+  <a href="#" className="inline-flex items-center gap-1 text-xs text-menta-700 hover:text-menta-800">
+    <ArrowLeft size={14} /> Volver al chat
+  </a>
+);
+
 function Login({ onToken }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -32,9 +38,10 @@ function Login({ onToken }) {
   };
   return (
     <form onSubmit={enviar} className="max-w-sm mx-auto mt-24 space-y-3 rounded-2xl border border-menta-100 bg-white p-6">
+      <VolverAlChat />
       <h1 className="text-lg font-semibold text-slate-800">Panel de administración</h1>
-      <label className="block text-xs text-slate-500">Correo
-        <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username"
+      <label className="block text-xs text-slate-500">Usuario o correo
+        <input type="text" required autoCapitalize="none" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="username"
           className="mt-1 w-full rounded-lg bg-white border border-menta-200 px-3 py-2 text-sm text-slate-800" />
       </label>
       <label className="block text-xs text-slate-500">Contraseña
@@ -138,7 +145,12 @@ export default function Admin() {
   }, [filas, f]);
 
   if (!configurado)
-    return <p className="p-8 text-slate-600">Falta configurar Supabase en <code>.env.local</code> (ver README).</p>;
+    return (
+      <div className="p-8 space-y-3">
+        <VolverAlChat />
+        <p className="text-slate-600">Falta configurar Supabase en <code>.env.local</code> (ver README).</p>
+      </div>
+    );
   if (!token) return <div className="min-h-screen bg-menta-50 p-4"><Login onToken={setToken} /></div>;
 
   const exportar = () =>
@@ -162,7 +174,10 @@ export default function Admin() {
     <div className="min-h-screen bg-menta-50 text-slate-700 p-4 sm:p-6">
       <div className="max-w-6xl mx-auto space-y-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-lg font-semibold text-slate-800">Tyroidbot · Panel de datos</h1>
+          <div className="flex items-center gap-3">
+            <VolverAlChat />
+            <h1 className="text-lg font-semibold text-slate-800">Tyroidbot · Panel de datos</h1>
+          </div>
           <div className="flex gap-2">
             <button onClick={cargar} className="inline-flex items-center gap-1.5 rounded-lg border border-menta-200 px-3 py-1.5 text-xs hover:border-menta-500">
               <RefreshCw size={14} /> Actualizar

@@ -167,7 +167,14 @@ export default function Chat() {
             <span className="text-[11px] text-slate-500">Herramienta de apoyo — No reemplaza una consulta médica</span>
           </div>
         </div>
-        <Stethoscope className="text-slate-500" size={20} />
+        <a
+          href="#admin"
+          title="Panel de administración"
+          aria-label="Panel de administración"
+          className="rounded-full p-2 text-slate-500 hover:text-menta-700 hover:bg-menta-50 transition-colors"
+        >
+          <Stethoscope size={20} />
+        </a>
       </div>
 
       {/* MENSAJES */}
